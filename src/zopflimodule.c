@@ -21,7 +21,7 @@ zopfli_compress(PyObject *self, PyObject *args, PyObject *keywrds)
   size_t outsize=0;  
   ZopfliOptions options;
   int gzip_mode = 0;
-  static char *kwlist[] = {"data", "verbose", "numiterations", "blocksplitting", "blocksplittinglast", "blocksplittingmax", "gzip_mode", NULL};
+  static char *kwlist[] = {"data", "verbose", "numiterations", "blocksplitting", "blocksplittinglast", "blocksplittingmax", "gzip_mode", "patience", NULL};
   PyObject *returnValue;
 
   ZopfliInitOptions(&options);
@@ -30,14 +30,16 @@ zopfli_compress(PyObject *self, PyObject *args, PyObject *keywrds)
   options.blocksplitting = 1;
   options.blocksplittinglast = 0;
   options.blocksplittingmax = 15;
+  options.patience = 0;
   
-  if (!PyArg_ParseTupleAndKeywords(args, keywrds, "s#|iiiiii", kwlist, &in, &insize,
+  if (!PyArg_ParseTupleAndKeywords(args, keywrds, "s#|iiiiiii", kwlist, &in, &insize,
 				   &options.verbose,
 				   &options.numiterations,
 				   &options.blocksplitting,
 				   &options.blocksplittinglast,
 				   &options.blocksplittingmax,
-				   &gzip_mode))
+				   &gzip_mode,
+				   &options.patience))
     return NULL;
   if (args)
     Py_INCREF(args);
@@ -65,7 +67,7 @@ PyDoc_STRVAR(compress__doc__,
   "" \
   "zopfli.zopfli.compress("
   "  s, **keywrds, verbose=0, numiterations=15, blocksplitting=1, "
-  "  blocksplittinglast=0, blocksplittingmax=15, gzip_mode=0)"
+  "  blocksplittinglast=0, blocksplittingmax=15, gzip_mode=0, patience=0)"
   ""
   "If gzip_mode is set to a non-zero value, a Gzip compatbile container will "
   "be generated, otherwise a zlib compatible container will be generated. ");

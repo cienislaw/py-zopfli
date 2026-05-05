@@ -1,3 +1,4 @@
 [submodule "zopfli"]
 	path = zopfli
-	url = https://github.com/fonttools/zopfli
+	url = https://github.com/cienislaw/zopfli.git
+	branch = patience
